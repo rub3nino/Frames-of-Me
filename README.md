@@ -3,14 +3,16 @@
 >
 > Lo sviluppo continua nell'organizzazione **[Frames-of-Me](https://github.com/Frames-of-Me)**:
 >
+> The sibling repositories are private.
+>
 > | Repo | Cosa contiene |
 > |---|---|
-> | [platform](https://github.com/Frames-of-Me/platform) | stack docker, deploy, documentazione, ADR, `bootstrap.sh` — **si parte da qui** |
-> | [core](https://github.com/Frames-of-Me/core) | contratti, schema, migration, motore di riconoscimento |
-> | [backend](https://github.com/Frames-of-Me/backend) | api, worker, face-service |
-> | [frontend](https://github.com/Frames-of-Me/frontend) | Angular 22 |
-> | [admin](https://github.com/Frames-of-Me/admin) | console di staff (be, fe, setup) |
-> | [legacy](https://github.com/Frames-of-Me/legacy) | l'app Next e le quattro app Vite, archivio |
+> | platform | stack docker, deploy, documentazione, ADR, `bootstrap.sh` — **si parte da qui** |
+> | core | contratti, schema, migration, motore di riconoscimento |
+> | backend | api, worker, face-service |
+> | frontend | Angular 22 |
+> | admin | console di staff (be, fe, setup) |
+> | legacy | l'app Next e le quattro app Vite, archivio |
 >
 > La storia è conservata in ciascuno: `git blame` e `git log --follow` funzionano.
 >
@@ -21,13 +23,21 @@
 >
 > Per lavorare: `git clone https://github.com/Frames-of-Me/platform.git && cd platform && ./bootstrap.sh`
 
+## English summary
+
+Frames of Me finds your photos at an event from a selfie. Attendees give consent, take a selfie and receive a personal gallery by email. A Python service (InsightFace, ONNX) computes 512-dimension face embeddings. PostgreSQL with pgvector and HNSW indexes searches them, and workers read a job queue stored in Postgres. The selfie file is deleted right after the search, consent can be withdrawn and retention runs automatically.
+
+**Measured** (see "Capacità: cosa è misurato e cosa è un obiettivo"): about 12,700 photos per hour indexed at concurrency 4, on a laptop, with test photos that contain no faces. The target of 150,000 photos and 6,000 attendees per event is a design target, not a verified capacity.
+
+**Stack:** Python, TypeScript, Hono, Angular, PostgreSQL, pgvector, Docker, Coolify. **Status:** production builds from this repository. Development was split into separate repositories on 9 October 2026. **Licence:** all rights reserved, see [NOTICE](NOTICE).
+
 <div align="center">
 
 <img src="docs/assets/logo.svg" alt="Frames of Me" width="220" />
 
 ### Ritrova le tue foto di un evento partendo da un selfie.
 
-**[→ framesofme.com](https://framesofme.com)** · ambiente di test online
+framesofme.com · ambiente di test (al momento offline)
 
 </div>
 
