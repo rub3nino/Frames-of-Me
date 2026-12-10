@@ -23,3 +23,7 @@ __pycache__/
 
 # Knowledge graph generato (si ricrea con `graphify update .`)
 graphify-out/
+
+# Local promo assets and tooling notes
+brag-output/
+CLAUDE.md
